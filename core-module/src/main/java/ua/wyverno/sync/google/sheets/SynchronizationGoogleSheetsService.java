@@ -119,7 +119,7 @@ public class SynchronizationGoogleSheetsService {
                         .append("\nLines Sheets: ")
                         .append(sheetTranslation.originalText().lines().count())
                         .append("\nLines Crowdin Translation: ")
-                        .append(crowdinTranslation.getTranslation().lines().count())
+                        .append(crowdinTranslation.getTranslation().split("\\\\n").length)
                         .append("\nGoogle Sheet Original Text:\n")
                         .append(sheetTranslation.originalText())
                         .append("\nCrowdin Translation:\n")
