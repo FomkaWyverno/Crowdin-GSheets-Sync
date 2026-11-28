@@ -1,14 +1,27 @@
 package ua.wyverno.google.sheets.util;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-public class SheetA1NotationUtilTest extends TestCase {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-    public void testLetterToColumnIndex() {
-        assertEquals(0, SheetA1NotationUtil.letterToColumnIndex("A"));
-        assertEquals(1, SheetA1NotationUtil.letterToColumnIndex("B"));
-        assertEquals(2, SheetA1NotationUtil.letterToColumnIndex("C"));
-        assertEquals(3,SheetA1NotationUtil.letterToColumnIndex("D"));
-        assertEquals(26, SheetA1NotationUtil.letterToColumnIndex("AA"));
+class SheetA1NotationUtilTest {
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "A,   0",
+            "B,   1",
+            "C,   2",
+            "D,   3",
+            "Z,   25",
+            "AA,  26",
+            "AB,  27",
+            "AZ,  51",
+            "BA,  52",
+            "ZZ,  701",
+            "AAA, 702"
+    })
+    void letterToColumnIndex(String letters, int expectedIndex) {
+        assertEquals(expectedIndex, SheetA1NotationUtil.letterToColumnIndex(letters));
     }
 }

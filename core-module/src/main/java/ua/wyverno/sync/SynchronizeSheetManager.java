@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 @Component
 public class SynchronizeSheetManager {
     private final static Logger logger = LoggerFactory.getLogger(SynchronizeSheetManager.class);
-    private final static File IGNORE_LIST_FILE = new File("synchronize.sheets.json");
+    private final File ignoreListFile;
     private final ObjectMapper mapper;
     private final BufferedReader reader;
 
@@ -32,6 +32,16 @@ public class SynchronizeSheetManager {
         this.reader = new BufferedReader(new InputStreamReader(System.in));
 
         this.sheetSkipMapBySheetId = this.loadSheetSkipMap();
+        this.ignoreListFile = new File("synchronize.sheets.json");
+    }
+
+    // для тестів
+    SynchronizeSheetManager(File ignoreListFile, BufferedReader reader) throws IOException {
+        this.ignoreListFile = ignoreListFile;
+        this.mapper = new ObjectMapper();
+        this.mapper.enable(SerializationFeature.INDENT_OUTPUT);
+        this.reader = reader;
+        this.sheetSkipMapBySheetId = this.loadSheetSkipMap();
     }
     /**
      * Завантажує із JSON-файлу - Мапу аркушів які слід пропускати синхронізацію з таблиці.
@@ -39,8 +49,8 @@ public class SynchronizeSheetManager {
      */
     private Map<String, SheetEntity> loadSheetSkipMap() throws IOException {
         final Set<SheetEntity> sheetIgnoreEntities;
-        if (IGNORE_LIST_FILE.exists() && IGNORE_LIST_FILE.isFile()) {
-            sheetIgnoreEntities = this.mapper.readValue(IGNORE_LIST_FILE, new TypeReference<>(){});
+        if (ignoreListFile.exists() && ignoreListFile.isFile()) {
+            sheetIgnoreEntities = this.mapper.readValue(ignoreListFile, new TypeReference<>(){});
         } else {
             sheetIgnoreEntities = new HashSet<>();
         }
@@ -129,7 +139,7 @@ public class SynchronizeSheetManager {
      * @throws IOException виникає при записі файлу
      */
     private void updateFile() throws IOException {
-        this.mapper.writeValue(IGNORE_LIST_FILE, this.sheetSkipMapBySheetId.values());
+        this.mapper.writeValue(ignoreListFile, this.sheetSkipMapBySheetId.values());
     }
 
     /**

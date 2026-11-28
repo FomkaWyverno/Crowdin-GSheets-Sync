@@ -28,7 +28,7 @@ public class UpdateCrowdinDirTitleCommand implements Command {
 
     @Override
     public void execute(String[] args) {
-        if (args.length != 1) {
+        if (args.length != 1 || args[0].isBlank()) {
             String warnMessage = """
                     Must 1 argument - "title"
                     title - title for root folder

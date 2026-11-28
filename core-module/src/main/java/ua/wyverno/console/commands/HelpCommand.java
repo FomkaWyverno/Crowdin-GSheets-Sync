@@ -67,8 +67,8 @@ public class HelpCommand implements Command {
     }
 
     private String createCenteredTitle(String title, int maxLineLength) {
-        int leftSideLength = (maxLineLength - title.length()) / 2;
-        int rightSideLength = maxLineLength - title.length() - leftSideLength;
+        int leftSideLength = Math.max(0, (maxLineLength - title.length()) / 2);
+        int rightSideLength = Math.max(0, maxLineLength - title.length() - leftSideLength);
         return "-".repeat(leftSideLength) + title + "-".repeat(rightSideLength) + "\n";
     }
 }
