@@ -6,6 +6,7 @@ import ua.wyverno.config.ConfigLoader;
 import ua.wyverno.config.SyncConfig;
 import ua.wyverno.console.Command;
 import ua.wyverno.console.ConsoleCommand;
+import ua.wyverno.util.CrowdinPathValidator;
 
 import java.io.IOException;
 
@@ -25,19 +26,6 @@ public class UpdateCrowdinDirCommand implements Command {
         this.syncConfig = configLoader.getSyncConfig();
     }
 
-    /**
-     * Перевіряє чи валідний шлях
-     * @param path шлях
-     * @return повертає чи валідний шлях
-     */
-    private boolean isPathValid(String path) {
-        String forbiddenCharacters = "\\/:*?\"<>|";
-        for (char c : forbiddenCharacters.toCharArray()) {
-            if (path.indexOf(c) >= 0) return false;
-        }
-        return true;
-    }
-
     @Override
     public void execute(String[] args) {
         if (args.length != 1) {
@@ -50,7 +38,7 @@ public class UpdateCrowdinDirCommand implements Command {
             return;
         }
         String path = args[0];
-        if (!this.isPathValid(path)) {
+        if (!CrowdinPathValidator.isValid(path)) {
             String warnMessage = String.format("""
                     Path: %s
                     Path can't contain: : \\ / * ? " < > |
