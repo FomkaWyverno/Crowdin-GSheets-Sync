@@ -1,7 +1,7 @@
 # Crowdin ↔ Google Sheets Sync
 
 [![CI](https://github.com/FomkaWyverno/Crowdin-GSheets-Sync/actions/workflows/ci.yml/badge.svg)](https://github.com/FomkaWyverno/Crowdin-GSheets-Sync/actions/workflows/ci.yml)
-[![Java Version](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/)
+[![Java Version](https://img.shields.io/badge/Java-20%2B-orange.svg)](https://www.oracle.com/java/)
 [![Framework](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Crowdin](https://badges.crowdin.net/detroit-become-human-ua/localized.svg)](https://crowdin.com/project/detroit-become-human-ua)
 
